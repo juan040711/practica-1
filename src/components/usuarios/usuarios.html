@@ -1,0 +1,63 @@
+<div class="user-profile">
+  <!-- Usuario principal -->
+  <div class="user" *ngIf="user">
+    <h2>{{ user.name }}</h2>
+    <h3>Edad: {{ user.age }}</h3>
+    <h3>Email: {{ user.email }}</h3>
+  </div>
+
+  <!-- Búsqueda por Id -->
+  <input type="number" placeholder="Id a buscar" [(ngModel)]="searchId">
+  <button class="btn update" (click)="searchById()">Buscar</button>
+
+  <h2>Gestión de Usuarios</h2>
+
+  <!-- Formulario Agregar / Editar Usuario -->
+  <input type="text" placeholder="Nombre" [(ngModel)]="formUser.name">
+  <input type="number" placeholder="Edad" [(ngModel)]="formUser.age">
+  <input type="email" placeholder="Correo" [(ngModel)]="formUser.email">
+  
+  <button 
+    [ngClass]="editing ? 'btn update' : 'btn add'" 
+    (click)="addOrUpdateUser()">
+    {{ editing ? 'Guardar Cambios' : 'Agregar' }}
+  </button>
+
+  <!-- Mensaje si hay usuarios -->
+  <p *ngIf="masde1"> Hay {{ datos.counUsers() }} usuarios registrados.</p>
+  <p *ngIf="!masde1"> No hay usuarios registrados.</p>
+
+  <!-- Botón Ver Lista -->
+  <button class="btn toggle" (click)="mostrar()">
+    {{ showList ? 'Ocultar Lista' : 'Ver Lista' }}
+  </button>
+
+  <!-- Tabla de usuarios -->
+  <div *ngIf="showList">
+    <h3>Usuarios</h3>
+    <table class="user-table" border="1" cellpadding="5">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Nombre</th>
+          <th>Edad</th>
+          <th>Correo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of datos.getAll()">
+          <td>{{ u.id }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.age }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <button class="btn edit" (click)="editUser(u)">Editar</button>
+            <button class="btn delete" (click)="deleteUser(u.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

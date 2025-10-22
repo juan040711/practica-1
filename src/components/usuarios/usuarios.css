@@ -1,0 +1,228 @@
+/* ===== DARK THEME RED + BLUE (Textos blancos, botones vivos) ===== */
+
+/* Fondo general */
+body {
+  background: #0c0c18;
+  color: #ffffff;
+  font-family: 'Segoe UI', 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Contenedores principales */
+.user-profile,
+.user {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 35px 40px;
+  background: #12131f;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.user-profile:hover,
+.user:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(255, 0, 60, 0.3), 0 0 15px rgba(59, 130, 246, 0.4);
+}
+
+/* Títulos */
+.user-profile > h2,
+.user h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 25px;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Formulario y búsqueda */
+.form-container,
+.search-container {
+  margin-bottom: 30px;
+}
+
+input {
+  width: 240px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #2c2f3a;
+  background: #1a1c26;
+  color: #ffffff;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+  outline: none;
+  background: #12131f;
+}
+
+/* Tabla estilizada */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.user-table th {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.user-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #2c2f3a;
+  color: #ffffff;
+  text-align: left;
+}
+
+.user-table tr:nth-child(even) {
+  background: #12131f;
+}
+
+.user-table tr:hover {
+  background: rgba(239, 68, 68, 0.15);
+  transition: 0.3s;
+}
+
+/* Botones modernos con colores vivos */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #ffffff;
+  text-shadow: 0 0 3px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  margin: 6px 4px;
+}
+
+/* Botón azul */
+.btn.add {
+  background: #2563eb;
+}
+.btn.add:hover {
+  background: #1e40af;
+}
+
+/* Botón rojo */
+.btn.delete {
+  background: #ef4444;
+}
+.btn.delete:hover {
+  background: #b91c1c;
+}
+
+/* Botón naranja */
+.btn.edit {
+  background: #f97316;
+}
+.btn.edit:hover {
+  background: #ea580c;
+}
+
+/* Botón morado */
+.btn.toggle {
+  background: #7c3aed;
+}
+.btn.toggle:hover {
+  background: #6d28d9;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .user-profile,
+  .user {
+    padding: 20px;
+  }
+
+  input {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .btn {
+    width: 100%;
+    margin: 8px 0;
+  }
+
+  .user-table th,
+  .user-table td {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* ===== Textos blancos para toda la sección de usuarios ===== */
+.user-profile, 
+.user-profile * {
+  color: #ffffff !important;
+}
+
+/* Mantener placeholders legibles en blanco grisáceo */
+input::placeholder {
+  color: #d1d1d1;
+  opacity: 1;
+}
+
+/* Encabezados dentro de .user y .user-profile */
+.user h2,
+.user h3,
+.user-profile h2,
+.user-profile h3 {
+  color: #ffffff;
+}
+
+/* Párrafos */
+.user-profile p {
+  color: #ffffff;
+}
+
+/* Tabla */
+.user-table th,
+.user-table td {
+  color: #ffffff;
+}
+
+/* Input fields y botones */
+input {
+  color: #ffffff;
+  background-color: #1a1c26;
+  border: 1px solid #2c2f3a;
+}
+
+input:focus {
+  background-color: #12131f;
+}
+
+/* Botones conservan sus colores vivos */
+.btn.add,
+.btn.update,
+.btn.edit,
+.btn.delete,
+.btn.toggle {
+  color: #ffffff;
+}
+
+/* Botón Buscar en verde */
+.btn.update {
+  background: #22c55e; /* verde vivo */
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+.btn.update:hover {
+  background: #16a34a; /* verde más oscuro */
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+}
